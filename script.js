@@ -46,7 +46,7 @@ window.SCRIPT = [
   { id: 'press', shows: 'The click.',
     say: ['Nothing dials until I click it. One click, one call.'] },
   { id: 'detect', shows: 'It listens and sorts the call five ways.', wait: 'Each answer lights up as you name it.',
-    say: ['Then it figures out what picked up. It could be a voicemail, a wrong number, one of those call screeners that asks who’s calling, nobody at all, or a real person.'] },
+    say: ['Then it figures out what picked up. It could be a voicemail, a number that’s not in service, one of those call screeners that asks who’s calling, nobody at all, or a real person.'] },
   { id: 'voicemail', shows: 'It’s a voicemail, so it hangs up.',
     say: ['This one’s a voicemail, so it hangs up for me. And on the steps where we’re supposed to leave a voicemail, it waits for the beep and I leave the message myself, in my own voice.'] },
   { id: 'report', shows: 'The report fills itself in and finalizes.', wait: 'Let it finish. This is the fun part.',

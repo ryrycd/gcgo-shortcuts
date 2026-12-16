@@ -150,3 +150,4 @@ canvas { display: block; }
 #dip { position: fixed; inset: 0; background: var(--paper); z-index: 90; opacity: 0; pointer-events: none; }
 #fg.sh{box-shadow:var(--sh2)}
 #wall { will-change: transform; }
+#wall .row > div { will-change: transform; }

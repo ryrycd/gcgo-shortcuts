@@ -208,7 +208,7 @@ window.buildScenes = () => {
     jump('#fgr', { x: 840, y: 420, w: 240, h: 240, rad: 58, o: 0, s: .5 }, .55); to('#fgr', { o: 1 }, .55, .2, 'soft'); to('#fgr', { s: 1 }, .55, .8, 'out'); to('.tile', { o: 1 }, .55, .2, 'soft'); to('.tile', { s: 1 }, .55, .8, 'out');
     R('#fgr', ...FULL, 1.5, 1.1); to('.tile', { s: 1.5 }, 1.5, .5, 'cam'); to('.tile', { o: 0 }, 1.6, .28, 'in'); rise('.rv', 2.15, .1, 1.2);
     leave('.rv', 4.1); to('#fgr', { y: -2300 }, 4.2, 1.15, 'cam');
-    show('#sEx', 3.6); set('.exw', { rx: 56, r: -40, x: 80, y: 30, s: .94 }); jump('.exL', { z: 620, o: 0 }, 3.6); to('.exw', { rx: 52, r: -27 }, 4.2, 3.2, 'soft'); to('.exL', { o: 1 }, 4.9, .4, 'soft'); to('.exL', { z: 70 }, 5.1, 1.9, 'cam');
+    show('#sEx', 3.6); set('.exw', { rx: 56, r: -40, x: 80, y: 30, s: .94 }); jump('.exL', { z: 620, o: 0 }, 3.6); to('.exw', { rx: 52, r: -27 }, 4.2, 3.2, 'soft'); to('.exL', { o: 1 }, 4.9, .4, 'soft'); to('.exL', { z: 5 }, 5.1, 1.9, 'cam');
     rise('.t1', 5.0); rise('.t2', 6.1); come('#sEx .t3', 6.8, 30);
   });
   beat('gold-green', () => {
@@ -322,7 +322,7 @@ window.buildScenes = () => {
   beat('trust', () => {
     leave('#sEst .e1', 0); leave('#sEst .e2', 0); to('#sEst .e3', { o: 0 }, 0, .3, 'in'); hide('#sEst', .75); show('#sTrust', .4); jump('#sTrust .t1, #sTrust .t2, #sTrust .t3', { o: 0 }, .4);
     come('#sTrust .t1', .6, 80); rise('#sTrust .x1', .9); come('#sTrust .t2', 3.4, 80); rise('#sTrust .x2', 3.7); to(WU, { amp: 0 }, 5.2, .6, 'io'); to(WU, { col: '#b4beb8' }, 5.3, .5, 'soft');
-    come('#sTrust .t3', 6.6, 80); rise('#sTrust .x3', 6.9); to('#sTrust .kp', { y: 8 }, 7.9, .1, 'ui'); to('#sTrust .kp', { y: 0 }, 8.15, .4, 'out'); to(WT, { amp: 0 }, 8.0, .4, 'io');
+    come('#sTrust .t3', 6.6, 80); rise('#sTrust .x3', 6.9); to('#sTrust .kp', { y: 8 }, 7.9, .1, 'ui'); to('#sTrust .kp', { y: 0 }, 8.15, .4, 'out'); set('#sTrust .pz', { o: 0, x: -26 }); to('#sTrust .pz', { o: 1 }, 8.05, .2, 'soft'); to('#sTrust .pz', { x: 0 }, 8.05, .7, 'out');
   });
   set('#sLimit .lr', { o: 0, x: -30 });
   beat('limits', () => {
