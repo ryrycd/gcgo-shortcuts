@@ -1,6 +1,6 @@
 @font-face { font-family: Inter; src: url(fonts/inter.woff2) format('woff2'); font-weight: 100 900; font-display: block; }
 :root {
-  --paper: #f3f5f2; --white: #fff; --ink: #13201a; --ink2: #55625b; --ink3: #8d9891; --line: #dfe4df; --soft: #e9edea;
+  --paper: #f3f5f2; --white: #fff; --ink: #13201a; --ink2: #55625b; --ink3: #6a7770; --line: #dfe4df; --soft: #e9edea;
   --gold: #f6b42c; --goldink: #2e2100; --goldtint: #fdeecb;
   --green: #006341; --green2: #0b7d55; --greentint: #d9ede3;
   --red: #c93a2c; --redtint: #fbe3df;
@@ -24,7 +24,7 @@ svg { display: block; }
 canvas { display: block; }
 
 /* ---------- type ---------- */
-.big { font-size: 148px; line-height: 1.04; font-weight: 640; letter-spacing: -.045em; white-space: nowrap; }
+.big { font-size: 148px; line-height: 1.04; font-weight: 640; letter-spacing: -.036em; white-space: nowrap; }
 .mid { font-size: 92px; line-height: 1.1; font-weight: 620; letter-spacing: -.038em; white-space: nowrap; }
 .cap { font-size: 68px; line-height: 1.14; font-weight: 610; letter-spacing: -.034em; white-space: nowrap; }
 .sub { font-size: 36px; line-height: 1.35; font-weight: 460; letter-spacing: -.016em; color: var(--ink2); white-space: nowrap; }
@@ -120,7 +120,7 @@ canvas { display: block; }
 .dial { position: relative; margin-top: 20px; height: 138px; border-radius: 69px; background: var(--gold); color: var(--goldink); display: flex; align-items: center; justify-content: center; gap: 22px; font-size: 62px; font-weight: 680; letter-spacing: -.04em; overflow: hidden; }
 .dial .lb { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 22px; }
 .ico { background: var(--green); color: #fff; display: grid; place-items: center; flex: none; }
-#status { position: absolute; left: 0; top: 0; height: 84px; border-radius: 42px; background: var(--green); color: #fff; overflow: hidden; }
+#status { z-index: 46; position: absolute; left: 0; top: 0; height: 84px; border-radius: 42px; background: var(--green); color: #fff; overflow: hidden; }
 #status .tx { position: absolute; left: 0; top: 0; height: 84px; display: flex; align-items: center; gap: 18px; padding: 0 38px 0 30px; font-size: 31px; font-weight: 580; letter-spacing: -.02em; white-space: nowrap; }
 #status .tx b { width: 14px; height: 14px; border-radius: 50%; background: #8fe0bb; margin-left: 8px; }
 

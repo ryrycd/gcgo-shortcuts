@@ -99,9 +99,9 @@ window.buildScenes = () => {
   for (const p of ['#pA', '#pB', '#pC']) { set(p + ' .drop', { o: 0, sy: .96 }); }
   set('#world', { cx: 960, cy: 522, k: -.105 }); set('#tilt', { rx: 46, y: 1500 }); set('#veil', { o: 0 }); set('#startcall', { o: 0, s: .95 });
   set('#fgr', { o: 0 }); set('#fg', { o: 0 }); for (const q of ['#fg', '#fgr']) set(q, { x: 960 - 280, y: 890 - 52, w: 560, h: 104, rad: 52 }); set('#fg', { bg: WHITE });
-  set('#ty1', { x: T1.x, y: 1300 }); set('#ty2', { x: T2.x, y: 1300 }); set('.ts', { o: 0, y: 24 }); set('.tile', { o: 0, s: .5 });
+  set('#ty1', { x: T1.x, y: 1300 }); set('#mk', { x: 680, y: 1300 }); set('#ty2', { x: T2.x, y: 1300 }); set('.ts', { o: 0, y: 24 }); set('.tile', { o: 0, s: .5 });
 
-  const ph1 = P('#pA .p1'), shotPh = [ph1[0] + 330, ph1[1] + 14, .5];
+  const ph1 = P('#pA .p1'), shotPh = [915, ph1[1] + 14, .42];
   const sc = $('#startcall'); sc.style.left = (shotPh[0] - 250) + 'px'; sc.style.top = (shotPh[1] - 62) + 'px';
   const dl = $('#dialer'); dl.style.left = (shotPh[0] - 380) + 'px'; dl.style.top = (shotPh[1] - 256) + 'px';
   const tplI = P('#pA .tpl .inp'), ttlI = P('#pA .ttl .inp'), finB = P('#pA .fin');
@@ -141,10 +141,10 @@ window.buildScenes = () => {
   // ================================================================== 4 the page today
   beat('page', () => {
     const up = -1150; to('#fgr', { y: 305 + up }, 0, .75, 'in'); to('.pr1', { y: up }, 0, .75, 'in'); to('#fg', { y: 571 + up }, .05, .75, 'in'); to('.pr2', { y: up }, .05, .75, 'in');
-    show('#pA', 0); to('#tilt', { y: 0, rx: 0 }, .45, 1.8, 'soft'); to('#ty1', { y: T1.y }, 1.7, .9, 'out');
+    show('#pA', 0); to('#tilt', { y: 0, rx: 0 }, .45, 1.8, 'soft'); to('#mk', { y: T1.y }, 1.7, .9, 'out');
   });
   beat('dial-today', () => {
-    cam(...shotPh, 0, 1.25); curOn([shotPh[0] + 420, shotPh[1] + 300], .55); move([ph1[0] + 40, ph1[1] + 8], .85, 1.0); click1(0, ph1, 2.0, '#pA .p1');
+    cam(...shotPh, 0, 1.25); to('#mk', { y: 1300 }, 0, .5, 'in'); to('#ty1', { y: T1.y }, .5, .9, 'out'); curOn([shotPh[0] + 420, shotPh[1] + 250], .55); move([ph1[0] + 40, ph1[1] + 8], .85, 1.0); click1(0, ph1, 2.0, '#pA .p1');
     to('#veil', { o: .5 }, 2.1, .4, 'soft'); to('#startcall', { o: 1 }, 2.15, .22, 'soft'); to('#startcall', { s: 1 }, 2.15, .55, 'out');
     const y = P('#startcall .yes'); move([y[0] + 10, y[1] + 6], 2.7, .85); click1(1, y, 3.75, '#startcall .yes'); to('#startcall', { o: 0, s: .97 }, 3.95, .22, 'in'); to('#veil', { o: 0 }, 3.95, .35, 'soft');
   });
@@ -157,7 +157,7 @@ window.buildScenes = () => {
     fx((p) => { $('#dialer .cp').textContent = GREET.slice(0, Math.round(p * GREET.length)).join(' '); }, 3.0, 4.5);
     const h = P('#dialer .hu'), x = P('#dialer .x'); move([h[0] + 8, h[1] + 8], 6.7, .9); click1(2, h, 7.9, '#dialer .hu');
     to(WD, { voice: 0 }, 7.95, .25, 'soft'); text('#dialer .st', 'Call ended', 8.0); move([x[0] + 2, x[1] + 4], 8.3, .85); click1(3, x, 9.35, '#dialer .x');
-    to('#dialer', { x: 1250 }, 9.55, .7, 'in'); hide('#dialer', 10.3); to('#veil', { o: 0 }, 9.7, .6, 'soft');
+    move([shotPh[0] + 450, shotPh[1] + 190], 9.7, .9); to('#dialer', { x: 1250 }, 9.55, .7, 'in'); hide('#dialer', 10.3); to('#veil', { o: 0 }, 9.7, .6, 'soft');
   });
   // a person typing: uneven, a little slower at numbers and dashes
   const R1 = rnd(88), cum = [0]; for (const ch of U.TITLE) cum.push(cum[cum.length - 1] + .65 + .7 * R1() + (/[\d:\-]/.test(ch) ? .7 : 0) + (ch === ' ' ? .25 : 0));
@@ -177,7 +177,7 @@ window.buildScenes = () => {
   beat('count-today', () => {
     to('#tilt', { y: 1500, rx: 26 }, 0, 1.1, 'cam'); hide('#pA', 1.15); to('#ty1', { y: 1300 }, .35, .55, 'in'); show('#sCount', 0);
     for (let i = 0; i < 8; i++) { to(DOT[i], { x: 240 + 54 + i * 142 }, .15 + i * .04, 1.05, 'cam'); to(DOT[i], { y: 270 }, .15 + i * .04, 1.05, 'cam'); to(DOT[i], { s: 4.9 }, .15 + i * .04, 1.05, 'cam'); }
-    rise('#sCount .l1', 1.0); rise('#sCount .l2', 1.75); rise('#sCount .l3', 2.6);
+    rise('#sCount .l1', 1.0); rise('#sCount .l2', 2.5); rise('#sCount .l3', 4.6);
   });
 
   // ================================================================== where it breaks
@@ -213,66 +213,80 @@ window.buildScenes = () => {
   });
   beat('gold-green', () => {
     to('.exw', { x: 1500 }, 0, .8, 'in'); leave('#sEx .t1', 0); leave('#sEx .t2', .05); to('#sEx .t3', { o: 0 }, 0, .3, 'in'); hide('#sEx', .85);
-    show('#sSplit', .4); const r = rnd(7), all = $$('#sSplit .pill');
-    all.forEach((p, i) => { const c = at(p, '#sSplit'), g = p.classList.contains('sj'), sx = 960 + (r() - .5) * 1180, sy = 560 + (r() - .5) * 640; set(p, { bg: WHITE, col: '#55625b' });
-      jump(p, { x: sx - c[0], y: sy - c[1] + 900, r: (r() - .5) * 14, s: g ? .62 : 1 }, .4); to(p, { y: sy - c[1] }, .5 + i * .035, 1.0, 'out');
-      const t = (g ? 1.9 : 2.9) + (g ? i * .12 : (i - 3) * .07); to(p, { x: 0, r: 0, s: 1 }, t, 1.05, 'cam'); to(p, { y: 0 }, t, 1.05, 'cam'); to(p, { bg: g ? GOLD : GREEN, col: g ? GINK : WHITE }, t + .4, .35, 'soft'); });
-    rise('#sSplit .h1', 2.5); rise('#sSplit .h2', 3.5);
+    show('#sSplit', .4);
+    // start as one tidy block of jobs, all the same white, then split into the student's and the extension's
+    const all = $$('#sSplit .pill'), order = [4, 0, 7, 10, 5, 2, 11, 8, 1, 6, 13, 9, 3, 12, 14].filter((i) => i < all.length).map((i) => all[i]), rows = [[]]; let w = 0;
+    const size = (p) => { const k = p.classList.contains('sj') ? 100 / p.offsetHeight : 1; return { k, w: p.offsetWidth * k }; };
+    for (const p of order) { const q = size(p).w; if (w + q > 1480) { rows.push([]); w = 0; } rows[rows.length - 1].push(p); w += q + 26; }
+    rows.forEach((row, ri) => { const tot = row.reduce((s, p) => s + size(p).w, 0) + 26 * (row.length - 1); let x = 960 - tot / 2; const y = 540 + (ri - (rows.length - 1) / 2) * 130;
+      row.forEach((p, ci) => { const c = at(p, '#sSplit'), q = size(p), g = p.classList.contains('sj'), sx = x + q.w / 2 - c[0], i = all.indexOf(p); x += q.w + 26; set(p, { bg: WHITE, col: '#55625b' });
+        jump(p, { x: sx, y: y - c[1] + 1000, s: q.k }, .4); to(p, { y: y - c[1] }, .5 + ri * .1 + ci * .03, 1.05, 'out');
+        const t = g ? 3.0 + i * .08 : 3.0 + (i - 4) * .025; to(p, { x: 0, s: 1 }, t, 1.15, 'cam'); to(p, { y: 0 }, t, 1.15, 'cam'); to(p, { bg: g ? GOLD : GREEN, col: g ? GINK : WHITE }, g ? t + .1 : 5.7 + (i - 4) * .06, .35, 'soft'); }); });
+    rise('#sSplit .h1', 3.7); rise('#sSplit .h2', 5.6);
   });
 
   // ================================================================== the same call, with shortcuts
+  for (const e of $$('#pC .rail, #pB .rail')) e.style.visibility = 'hidden';
   set('#dC, #dB', { x: 1100 }); for (const d of ['#dC', '#dB']) { set(d + ' .l2', { y: 120, o: 0 }); set(d + ' em', { o: 0, x: 30 }); }
   beat('ready', () => {
     leave('#sSplit .h1', 0); leave('#sSplit .h2', 0); $$('#sSplit .sj').forEach((p, i) => to(p, { x: -1100 }, i * .04, .6, 'in')); $$('#sSplit .ej').forEach((p, i) => to(p, { x: 1300 }, i * .018, .6, 'in')); hide('#sSplit', .85);
     show('#pC', .4); show('#dC', .4); jump('#tilt', { rx: 40, y: 1500 }, .4); jump('#world', { cx: 960, cy: 522, k: -.105 }, .4); to('#tilt', { rx: 0, y: 0 }, .5, 1.5, 'soft');
-    cam(...shotDock, 1.6, 1.4); to('#dC', { x: 0 }, 1.9, 1.15, 'out'); to('#veil', { o: .62 }, 1.9, .9, 'soft'); to('#dC .ok1', { o: 1, x: 0 }, 3.1, .6, 'out');
+    cam(...shotDock, 1.6, 1.4); to('#dC', { x: 0 }, 1.9, 1.15, 'out'); to('#veil', { o: .84 }, 1.9, .9, 'soft'); to('#dC .ok1', { o: 1, x: 0 }, 3.1, .6, 'out');
     to('#dC .rn, #dC .rep s', { o: .34 }, 3.6, .35, 'soft'); to('#dC .ok2', { o: 1, x: 0 }, 3.7, .6, 'out');
   });
   beat('press', () => {
-    cam(dialC[0], dialC[1] - 24, .84, 0, 1.4); to('#ty2', { y: T2.y }, .5, .9, 'out'); curOn([dialC[0] + 330, dialC[1] + 190], .6); move([dialC[0] + 60, dialC[1] + 14], 1.0, 1.1); press(2.5, '#dC .dial', .97); fly(8, toStage([dialC[0] + 60, dialC[1] + 14], 2.5), slot2, 2.5);
+    cam(1440, 300 + dockH / 2 + 32, .5, 0, 1.4); to('#ty2', { y: T2.y }, .5, .9, 'out'); curOn([dialC[0] + 330, dialC[1] + 190], .6); move([dialC[0] + 60, dialC[1] + 14], 1.0, 1.1); press(2.5, '#dC .dial', .97); fly(8, toStage([dialC[0] + 60, dialC[1] + 14], 2.5), slot2, 2.5);
     to('#dC .l1', { y: -120, o: 0 }, 2.6, .3, 'in'); to('#dC .l2', { y: 0, o: 1 }, 2.8, .6, 'out'); text('#ty2 .b', '1 click', 3.3); curOff(3.2);
   });
   const LN = $$('.lane'), sigs = LN.map((l, i) => sig(l.querySelector('canvas'), U.LANES[i][0], i === 4 ? GOLD : GREEN));
   LN.forEach((l) => { set(l.querySelector('.nm'), { col: '#a3ada7' }); set(l.querySelector('.do'), { o: 0, x: -24 }); });
   beat('detect', () => {
     show('#sLanes', 0); jump('#sLanes .sheet', { y: 1520 }, 0); to('#sLanes .sheet', { y: 0 }, 0, 1.0, 'cam'); to('#ty2', { y: 1300 }, 0, .5, 'in'); to(DOT[8], { y: 1400 }, 0, .5, 'in'); hide('#pC', 1.05); hide('#dC', 1.05); jump('#veil', { o: 0 }, 1.1);
-    rise('#sLanes .hd', .75); LN.forEach((l, i) => { jump(l, { y: 70, o: 0 }, 0); to(l, { y: 0 }, .8 + i * .07, 1, 'out'); to(l, { o: 1 }, .8 + i * .07, .5, 'soft'); const t = 2.0 + i * 1.5; fx(sigs[i], t, 1.15, 'io'); to(l.querySelector('.nm'), { col: INK }, t, .35, 'soft'); to(l.querySelector('.do'), { o: 1 }, t + .75, .3, 'soft'); to(l.querySelector('.do'), { x: 0 }, t + .75, .7, 'out'); });
+    rise('#sLanes .hd', .75); const at5 = [3.4, 4.9, 6.9, 9.4, 10.9];
+    LN.forEach((l, i) => { jump(l, { y: 70, o: 0 }, 0); to(l, { y: 0 }, .8 + i * .07, 1, 'out'); to(l, { o: 1 }, .8 + i * .07, .5, 'soft'); const t = at5[i]; fx(sigs[i], t, 1.15, 'io'); to(l.querySelector('.nm'), { col: INK }, t, .35, 'soft'); to(l.querySelector('.do'), { o: 1 }, t + .75, .3, 'soft'); to(l.querySelector('.do'), { x: 0 }, t + .75, .7, 'out'); });
+    come('#sLanes .nr', 14, 24);
   });
   const vmA = sig($('#sVm .a1'), 'cut', GREEN), vmB = sig($('#sVm .b1'), 'step', (u) => (u < .37 ? '#8d9891' : u < .5 ? GREEN : GOLD)); set('#sVm .a2, #sVm .b2', { o: 0, x: -30 }); set('#sVm .b3', { o: 0 });
   beat('voicemail', () => {
-    leave('#sLanes .hd', 0); LN.forEach((l, i) => gone(l, i * .03, i ? 90 : -90, .4)); show('#sVm', .2); rise('#sVm .a0', .4); come('#sVm .a1', .4, 50); fx(vmA, .9, 2.0, 'lin'); to('#sVm .a2', { o: 1 }, 2.05, .25, 'soft'); to('#sVm .a2', { x: 0 }, 2.05, .8, 'out');
-    rise('#sVm .b0', 3.3); come('#sVm .b1', 3.35, 50); fx(vmB, 3.8, 4.2, 'lin'); to('#sVm .b3', { o: 1 }, 5.6, .3, 'soft'); to('#sVm .b2', { o: 1 }, 6.2, .3, 'soft'); to('#sVm .b2', { x: 0 }, 6.2, .8, 'out');
+    leave('#sLanes .hd', 0); to('#sLanes .nr', { o: 0 }, 0, .3, 'in'); LN.forEach((l, i) => gone(l, i * .03, i ? 90 : -90, .4)); show('#sVm', .2); rise('#sVm .a0', .4); come('#sVm .a1', .4, 50); fx(vmA, .9, 3.2, 'lin'); to('#sVm .a2', { o: 1 }, 2.7, .25, 'soft'); to('#sVm .a2', { x: 0 }, 2.7, .8, 'out');
+    rise('#sVm .b0', 4.7); come('#sVm .b1', 4.8, 50); fx(vmB, 5.5, 6.6, 'lin'); to('#sVm .b3', { o: 1 }, 8.2, .3, 'soft'); to('#sVm .b2', { o: 1 }, 9.6, .3, 'soft'); to('#sVm .b2', { x: 0 }, 9.6, .8, 'out');
   });
   { const t = $('#pC .tt'); t.innerHTML = U.TITLE_H; set(t, { cr: 1200, ct: -20, cb: -20 }); t.style.display = 'block'; }
+  $('#pC .tv').innerHTML = '<span style="color:#26302c">' + U.TP[5] + '</span>'; set('#bl', { o: 0 });
   beat('report', () => {
     show('#pC', 0); jump('#world', { cx: shotForm[0], cy: shotForm[1] - 34, k: shotForm[2] }, 0); hide('#sVm', 1.0); to('#sVm', { y: 1520 }, 0, 1.05, 'cam'); to('#sLanes .sheet', { y: 1520 }, 0, 1.05, 'cam'); hide('#sLanes', 1.05);
-    status('Filling in the title', .9, true); flag('#pC .ttl .inp', 'green', 1.2, 2.7); to('#pC .tt', { cr: 0 }, 1.3, 1.2, 'io');
-    status('Finding the matching template', 2.9); flag('#pC .tpl .inp', 'green', 2.9, 6.1); to('#pC .drop', { o: 1 }, 3.1, .18, 'soft'); to('#pC .drop', { sy: 1 }, 3.1, .45, 'out');
-    flag('#pC .bld', 'lit', 3.6, 6.3); [0, 1, 2, 3, 4].forEach((i) => flag('#pC .o' + i, 'scan', 3.6 + i * .2, 3.6 + (i + 1) * .2)); flag('#pC .o4', 'scan', 4.6, 9); status('BLDG matches BUILDING', 4.65); flag('#pC .o4', 'lit', 4.6, 5.55); flag('#pC .o4', 'pick', 5.55, 9);
-    text('#pC .tv', `<span style="color:#26302c">${U.TP[4]}</span>`, 5.75); to('#pC .drop', { o: 0, sy: .97 }, 5.8, .22, 'in'); text('#pC .ta', 'Called to ask for support of Madison Hall. No answer.', 6.05);
-    status('Finalizing', 6.4); to('#pC .fin', { s: .965 }, 6.75, .1, 'ui'); to('#pC .fin', { s: 1 }, 6.9, .45, 'out'); set('#pC .fin', { bg: '#0b5ca8' }); to('#pC .fin', { bg: GREEN }, 6.8, .25, 'soft'); text('#pC .fl1', `<span style="display:flex;align-items:center;gap:10px">${U.check(24, 3)}Finalized</span>`, 6.95); status('Contact report filed', 7.4);
+    status('Filling in the title', 1.5, true); flag('#pC .ttl .inp', 'green', 2.0, 3.8); to('#pC .tt', { cr: 0 }, 2.1, 1.4, 'io');
+    status('Wrong template left over', 4.1); text('#pC .tv', `<span style="color:var(--red)">${U.TP[5]}</span>`, 4.1);
+    status('Finding the right one', 5.4); flag('#pC .tpl .inp', 'green', 5.4, 9.9);
+    // BLDG lifts out of the title, the list opens under it, and it lands on BUILDING
+    const b0 = at('#pC .bld', '#world'), bw = $('#pC .bld').offsetWidth, mk = $('#pC .o4 mark'), m0 = at(mk, '#world'), mw = mk.offsetWidth;
+    flag('#pC .bld', 'lit', 5.4, 10); jump('#bl', { x: b0[0] - bw / 2, y: b0[1] - 17, w: bw, s: 1, o: 0 }, 5.6); jump('#bl', { o: 1 }, 5.7); to('#bl', { y: b0[1] - 17 - 22, s: 1.5 }, 5.7, .6, 'out');
+    to('#pC .drop', { o: 1 }, 6.0, .18, 'soft'); to('#pC .drop', { sy: 1 }, 6.0, .45, 'out'); [0, 1, 2, 3].forEach((i) => flag('#pC .o' + i, 'scan', 6.4 + i * .17, 6.4 + (i + 1) * .17)); flag('#pC .o4', 'scan', 7.08, 12);
+    to('#bl', { x: m0[0] - mw / 2, y: m0[1] - 17, w: mw, s: 1 }, 7.0, .95, 'cam'); text('#bl', 'BUILDING', 7.62); flag('#pC .o4', 'lit', 7.95, 9.0); jump('#bl', { o: 0 }, 8.0); status('BLDG matches BUILDING', 7.8);
+    flag('#pC .o4', 'pick', 9.0, 12); text('#pC .tv', `<span style="color:#26302c">${U.TP[4]}</span>`, 9.2); to('#pC .drop', { o: 0, sy: .97 }, 9.25, .22, 'in'); text('#pC .ta', 'Called to ask for support of Madison Hall. No answer.', 9.5);
+    status('Finalizing', 9.9); to('#pC .fin', { s: .965 }, 10.2, .1, 'ui'); to('#pC .fin', { s: 1 }, 10.35, .45, 'out'); set('#pC .fin', { bg: '#0b5ca8' }); to('#pC .fin', { bg: GREEN }, 10.25, .25, 'soft'); text('#pC .fl1', `<span style="display:flex;align-items:center;gap:10px">${U.check(24, 3)}Finalized</span>`, 10.4); status('Contact report filed', 10.9);
   });
   beat('next-person', () => {
     status('Opening the next task', .2); show('#pB', 0); show('#dB', 0); jump('#pB', { y: 1600 }, 0); to('#pB', { y: 0 }, .35, 1.3, 'cam'); cam(...shotDock, .35, 1.3); hide('#pC', 1.7);
-    to('#dB', { x: 0 }, 1.35, 1.1, 'out'); to('#veil', { o: .62 }, 1.35, .9, 'soft'); to('#dB .ok1', { o: 1, x: 0 }, 2.2, .6, 'out'); statusOff(2.3); jump('#ty2', { y: 1300 }, 0); jump(DOT[8], { x: slot2[0], y: slot2[1] + 348, o: 1, s: 1 }, 0); to('#ty2', { y: T2.y }, 1.9, .9, 'out'); to(DOT[8], { y: slot2[1] }, 1.9, .9, 'out');
+    to('#dB', { x: 0 }, 1.35, 1.1, 'out'); to('#veil', { o: .84 }, 1.35, .9, 'soft'); to('#dB .ok1', { o: 1, x: 0 }, 2.2, .6, 'out'); statusOff(2.3); jump('#ty2', { y: 1300 }, 0); jump(DOT[8], { x: slot2[0], y: slot2[1] + 348, o: 1, s: 1 }, 0); to('#ty2', { y: T2.y }, 1.9, .9, 'out'); to(DOT[8], { y: slot2[1] }, 1.9, .9, 'out');
   });
 
   // ================================================================== a person
   beat('person', () => {
     to('#ty2', { y: 1300 }, 0, .5, 'in'); to(DOT[8], { y: slot2[1] + 348 }, 0, .5, 'in'); jump(DOT[8], { o: 0 }, .6);
-    cam(dialB2[0], dialB2[1] - 24, .84, 0, 1.2); curOn([dialB2[0] + 330, dialB2[1] + 190], .2); move([dialB2[0] + 60, dialB2[1] + 14], .5, .9); press(1.6, '#dB .dial', .97); to('#dB .l1', { y: -120, o: 0 }, 1.7, .3, 'in'); to('#dB .l2', { y: 0, o: 1 }, 1.9, .6, 'out'); curOff(2.1); 
-    const c = toStage(dialB2, 3.4), z = camNow(3.4).z, w = $('#dB .dial').offsetWidth * z, h = $('#dB .dial').offsetHeight * z;
-    jump('#fg', { x: c[0] - w / 2, y: c[1] - h / 2, w, h, rad: h / 2, o: 1, bg: GOLD }, 3.4); R('#fg', ...FULL, 3.4, 1.1); hide('#pB', 4.5); hide('#dB', 4.5); jump('#veil', { o: 0 }, 4.6); jump('#tilt', { y: 1500 }, 4.6);
-    jump('#wave', { y: 560 }, 3.4); jump(WV, { col: GINK, voice: 0 }, 3.4); to('#wave', { o: 1 }, 4.0, .4, 'soft'); to(WV, { voice: 1 }, 4.0, .5, 'soft'); rise('.qp', 3.95, .1, 1.15);
-    status('Listening', 4.0, true); status('Live person', 5.2); status('Listening off', 6.7); statusOff(8.1);
+    cam(1440, 300 + dockH / 2 + 10, .5, 0, 1.2); curOn([dialB2[0] + 330, dialB2[1] + 190], .2); move([dialB2[0] + 60, dialB2[1] + 14], .5, .9); press(1.6, '#dB .dial', .97); to('#dB .l1', { y: -120, o: 0 }, 1.7, .3, 'in'); to('#dB .l2', { y: 0, o: 1 }, 1.9, .6, 'out'); curOff(2.1); 
+    const c = toStage(dialB2, 3.9), z = camNow(3.9).z, w = $('#dB .dial').offsetWidth * z, h = $('#dB .dial').offsetHeight * z;
+    jump('#fg', { x: c[0] - w / 2, y: c[1] - h / 2, w, h, rad: h / 2, o: 1, bg: GOLD }, 3.9); R('#fg', ...FULL, 3.9, 1.1); hide('#pB', 5); hide('#dB', 5); jump('#veil', { o: 0 }, 5.1); jump('#tilt', { y: 1500 }, 5.1);
+    jump('#wave', { y: 560 }, 3.9); jump(WV, { col: GINK, voice: 0 }, 3.9); to('#wave', { o: 1 }, 4.5, .4, 'soft'); to(WV, { voice: 1 }, 4.5, .5, 'soft'); rise('.qp', 4.45, .1, 1.15);
+    status('Checking for a person', 4.9, true); status('It’s a person', 8.0); status('Check is off', 10.8); statusOff(13.4); rise('.nvr', 15.6, .05);
   });
   const NOTE = 'Great talk with Priya. She started a food company in Austin and wants to hear about alumni events there. She asked us to check back in January.';
   beat('own-report', () => {
-    show('#sOwn', 0); $('#sOwn').style.zIndex = 22; jump('.own', { x: 300, y: 150, o: 0 }, 0); leave('.qp', 0); to(WV, { voice: 0 }, 0, .3, 'soft'); to('#wave', { o: 0 }, .1, .3, 'in');
+    leave('.nvr', 0); show('#sOwn', 0); $('#sOwn').style.zIndex = 22; jump('.own', { x: 300, y: 150, o: 0 }, 0); leave('.qp', 0); to(WV, { voice: 0 }, 0, .3, 'soft'); to('#wave', { o: 0 }, .1, .3, 'in');
     R('#fg', 960, 500, 1320, 700, 60, .1, 1.2); to('#fg', { bg: WHITE }, .75, .5, 'soft'); flag('#fg', 'sh', .9); to('.own', { o: 1 }, 1.0, .4, 'soft');
     const r = rnd(5), cu = [0]; for (const ch of NOTE) cu.push(cu[cu.length - 1] + .7 + .6 * r() + (/[.,]/.test(ch) ? 2.4 : 0)); const tot = cu[cu.length - 1];
     fx((p) => { let i = 0; const v = p * tot; while (i < NOTE.length && cu[i + 1] <= v + 1e-9) i++; $('.own .note').innerHTML = NOTE.slice(0, i) + (p > 0 && p < 1 ? `<span class="caret" style="width:5px;background:${GOLD}"></span>` : ''); }, 1.5, 5.4);
-    const f = at('.own .fin', '.own'); curOn([1500, 1010], 6.6, 0); move([300 + f[0] + 20, 150 + f[1] + 12], 6.8, .95); press(8.0, '.own .fin', .965); set('.own .fin', { bg: GOLD, col: GINK }); to('.own .fin', { bg: GREEN, col: WHITE }, 8.1, .3, 'soft'); text('.own .fin', `<span style="display:flex;align-items:center;gap:16px">${U.check(40, 3)}Finalized</span>`, 8.15); curOff(8.6); status('Opening the next task', 8.7, true);
+    const f = at('.own .fin', '.own'); curOn([1500, 1010], 6.6, 0); move([300 + f[0] + 20, 150 + f[1] + 12], 6.8, .95); press(8.0, '.own .fin', .965); text('.own .fin', `<span style="display:flex;align-items:center;gap:16px">${U.check(40, 3)}Finalized</span>`, 8.15); curOff(8.6); status('Opening the next task', 8.7, true);
   });
 
   // ================================================================== texts, emails, gifts
@@ -282,7 +296,7 @@ window.buildScenes = () => {
   beat('text', () => {
     set('#sMsg .k1, #sMsg .k2', { o: 0 }); show('#sMsg', 0); jump('#sMsg .m2', { y: 1100 }, 0); jump('#sMsg .m1', { y: 1100 }, 0); to('.own', { y: -1000 }, 0, .7, 'in'); to('#fg', { y: -1000 }, 0, .7, 'in'); unflag('#fg', 'sh', .75); hide('#sOwn', .75); status('Writing the text', .5); to('#sMsg .m1', { y: 0 }, .45, 1.1, 'out'); fill(0, 1.75); fill(1, 2.15); status('Sending', 3.0);
     to('#sMsg .m1', { s: .985 }, 3.15, .12, 'ui'); to('#sMsg .m1', { s: 1 }, 3.3, .5, 'out'); pop('#sMsg .k1', 3.4); pop('#sMsg .k2', 3.85);
-    to('#sMsg .m1', { y: -1000 }, 5.0, .7, 'in'); gone('#sMsg .k1, #sMsg .k2', 5.0, 40, .3); status('Writing the email', 5.3); to('#sMsg .m2', { y: 0 }, 5.35, 1.1, 'out'); fill(2, 6.5); fill(3, 6.95); status('Sending', 7.8); to('#sMsg .m2', { s: .985 }, 7.95, .12, 'ui'); to('#sMsg .m2', { s: 1 }, 8.1, .5, 'out'); pop('#sMsg .k1', 8.2); pop('#sMsg .k2', 8.65);
+    to('#sMsg .m1', { y: -1000 }, 5.0, .7, 'in'); gone('#sMsg .k1, #sMsg .k2', 5.0, 40, .3); status('Writing the email', 5.3); to('#sMsg .m2', { y: 0 }, 5.35, 1.1, 'out'); fill(2, 6.5); fill(3, 6.95); status('Sending', 7.8); to('#sMsg .m2', { s: .985 }, 7.95, .12, 'ui'); to('#sMsg .m2', { s: 1 }, 8.1, .5, 'out'); pop('#sMsg .k1', 8.2); pop('#sMsg .k2', 8.65); status('All set', 9.0);
   });
   beat('skip', () => {
     to('#sMsg .m2', { y: -1000 }, 0, .65, 'in'); gone('#sMsg .k1, #sMsg .k2', 0, 40, .3); statusOff(.05); hide('#sMsg', .7);
@@ -291,44 +305,54 @@ window.buildScenes = () => {
   });
   beat('gift', () => {
     leave('#sSkip .s3', 0); to('#sSkip .s4, #sSkip .s3 .lab', { o: 0 }, 0, .3, 'in'); leave('#sSkip .c', 0); to('#sSkip .s1', { x: -1200 }, 0, .6, 'in'); hide('#sSkip', .65);
-    show('#sGift', .35); jump('#sGift .note', { y: -500 }, .35); jump('#sGift .gc', { y: 700 }, .35); $$('#sGift .gc').forEach((g, i) => to(g, { y: 0 }, .45 + i * .08, 1.0, 'out')); to('#sGift .note', { y: 0 }, 1.5, 1.0, 'out');
-    status('Found the gift', 2.5, true); $$('#sGift .gc').forEach((g, i) => { const t = 3.3 + i * .38; to(g, { y: -150, x: (1 - i) * 250, s: .5 }, t, .6, 'in'); to(g, { o: 0 }, t + .32, .28, 'in'); });
-    status('Cadence closed: Made a Gift', 4.7); to('#sGift .note', { y: 140 }, 4.5, 1.1, 'cam'); rise('#sGift .c2', 5.0);
+    show('#sGift', .35); jump('#sGift .note', { y: -500 }, .35); jump('#sGift .gc', { y: 700 }, .35); $$('#sGift .gc').forEach((g, i) => to(g, { y: 0 }, .45 + i * .08, 1.0, 'out')); to('#sGift .note', { y: 0 }, 1.9, 1.0, 'out');
+    status('Found the gift', 3.7, true); $$('#sGift .gc').forEach((g, i) => { const t = 5.6 + i * .6; to(g, { y: -150, x: (1 - i) * 250, s: .5 }, t, .65, 'in'); to(g, { o: 0 }, t + .35, .3, 'in'); });
+    to('#sGift .note', { y: 140 }, 7.3, 1.1, 'cam'); rise('#sGift .c2', 7.8); status('Cadence closed: Made a Gift', 10.6);
   });
 
   // ================================================================== side by side
   set('.rd', { s: 0 }); set('#sRace .nL, #sRace .nR', { o: 0, s: .7 });
+  const ML = $$('#rL .rr[data-i="0"] .rd'), MR = $$('#rR .rr[data-i="0"] .rd'), listAt = (d, k) => { const r = d.offsetParent; return { x: (r.offsetLeft > 900 ? 1040 : 120) - r.offsetLeft - d.offsetLeft, y: 297 + k * 80 - r.offsetTop - d.offsetTop }; };
   beat('race-set', () => {
     statusOff(0); leave('#sGift .c2', 0); to('#sGift .note', { y: -500 }, .05, .55, 'in'); show('#sRace', .3); jump('#sRace .sheet', { y: 1520 }, .3); jump('#rbg', { y: 1500 }, .3); to('#sRace .sheet', { y: 0 }, .35, 1.0, 'cam'); to('#rbg', { y: 0 }, .5, 1.1, 'cam'); hide('#sGift', 1.4);
-    rise('#sRace .hL', 1.1); rise('#sRace .hR', 1.35); for (const s of ['#rL', '#rR']) $$(s + ' .rr').forEach((r, i) => { const t = (s === '#rL' ? 1.4 : 1.65) + i * .09; jump(r, { y: 60, o: 0 }, .3); to(r, { y: 0 }, t, .95, 'out'); to(r, { o: 1 }, t, .4, 'soft'); }); come('#sRace .simu', 2.4, 20);
+    jump('#sRace .simu, #sRace .rr > div:not(.rd)', { o: 0 }, .3); rise('#sRace .hL', 1.1); rise('#sRace .hR', 1.3); set('.sL8, .sR8', { col: '#8f9a94' });
+    for (let k = 0; k < 8; k++) { come(`.sL8[data-k="${k}"]`, 1.5 + k * .06, 40, .9); come(`.sR8[data-k="${k}"]`, 1.65 + k * .06, 40, .9); jump(ML[k], listAt(ML[k], k), .3); jump(MR[k], listAt(MR[k], k), .3); }
+    const tL = [5.2, 6.0, 8.3, 9.1, 10.6, 11.8, 12.6, 13.4], tR = [8.4, 8.75, 10.2, 10.35, 10.55, 10.75, 10.95, 11.2];
+    for (let k = 0; k < 8; k++) { to(ML[k], { s: 1 }, tL[k], .45, 'out'); to(`.sL8[data-k="${k}"]`, { col: INK }, tL[k], .25, 'soft'); to(MR[k], { s: 1 }, tR[k], .45, 'out'); to(`.sR8[data-k="${k}"]`, { col: INK }, tR[k], .25, 'soft'); }
+    curOn([700, 700], 4.0, 0); tL.forEach((t, k) => { move([152, 326 + k * 80], Math.max(4.2, t - .72), Math.min(.66, t - Math.max(4.2, t - .72))); press(t, null); }); curOff(13.9);
   });
   beat('race', () => {
-    const run = (side, t0, gap, wait, quick) => { let t = t0; U.RACE.forEach((r, i) => { const ds = $$(`${side} .rr[data-i="${i}"] .rd`); ds.forEach((d, k) => { to(d, { s: 1 }, t, .42, 'out'); t += (r[1] === 'Call' && k === 1) ? wait : quick ? (k === 0 && r[1] === 'Call' ? .1 : gap) : gap; }); t += quick ? .12 : .1; }); return t; };
-    const a = run('#rL', .3, .2, 1.0, false), b = run('#rR', .3, .045, .62, true); M.raceEnds = [a, b];
+    for (let k = 0; k < 8; k++) { gone(`.sL8[data-k="${k}"]`, k * .02, 0, .3); gone(`.sR8[data-k="${k}"]`, k * .02, 0, .3); to(ML[k], { x: 0, y: 0 }, .1 + k * .025, 1.0, 'cam'); to(MR[k], { x: 0, y: 0 }, .1 + k * .025, 1.0, 'cam'); }
+    $$('#sRace .rr').forEach((r, i) => [...r.children].filter((e) => !e.classList.contains('rd')).forEach((e) => to(e, { o: 1 }, .75 + (i % 5) * .08, .5, 'soft'))); to('#sRace .simu', { o: 1 }, 1.6, .5, 'soft');
+    const run = (side, t0, gap, wait, quick) => { let t = t0; U.RACE.forEach((r, i) => { if (!i) return; $$(`${side} .rr[data-i="${i}"] .rd`).forEach((d, k) => { to(d, { s: 1 }, t, .42, 'out'); t += (r[1] === 'Call' && k === 1) ? wait : quick ? (k === 0 && r[1] === 'Call' ? .1 : gap) : gap; }); t += quick ? .14 : .1; }); return t; };
+    run('#rL', 2.4, .225, 1.1, false); run('#rR', 2.4, .05, .75, true);
   });
   beat('race-end', () => {
-    to('#sRace .simu', { o: 0 }, 0, .3, 'in'); to('#sRace .rs', { o: 0 }, 0, .3, 'in');
-    for (const [side, cx] of [['#rL', 330], ['#rR', 1150]]) $$(side + ' .rr').forEach((r, i) => { [...r.children].slice(0, 2).forEach((e) => to(e, { o: 0 }, 0, .3, 'in'));
-      r.querySelectorAll('.rd').forEach((d, k) => { const gold = side === '#rL' || (k === 0 && i < 3), px = r.offsetLeft + d.offsetLeft + 19, py = r.offsetTop + d.offsetTop + 19; if (!gold) { to(d, { s: 0 }, .05 + k * .02, .35, 'in'); return; } const t = .25 + (side === '#rL' ? (i * 8 + k) * .011 : i * .05); to(d, { x: cx + ((k * 37) % 90) - 45 - px, y: 520 + ((i * 53) % 90) - 45 - py }, t, .75, 'cam'); to(d, { s: 0 }, t + .5, .3, 'in'); }); });
-    for (const [n, u, t] of [['.nL', '.uL', 1.0], ['.nR', '.uR', 1.55]]) { to('#sRace ' + n, { s: 1 }, t, .9, 'out'); to('#sRace ' + n, { o: 1 }, t, .25, 'soft'); rise('#sRace ' + u, t + .3); }
+    to('#sRace .simu', { o: 0 }, 0, .3, 'in'); to('#sRace .rs', { o: 0 }, 0, .3, 'in'); let kL = 0, kR = 0;
+    for (const side of ['#rL', '#rR']) $$(side + ' .rr').forEach((r, i) => { [...r.children].slice(0, 2).forEach((e) => to(e, { o: 0 }, 0, .3, 'in'));
+      r.querySelectorAll('.rd').forEach((d, k) => { const gold = side === '#rL' || (k === 0 && i < 3); if (!gold) { to(d, { s: 0 }, .05 + k * .02, .35, 'in'); return; }
+        const n = side === '#rL' ? kL++ : kR++, x0 = side === '#rL' ? 120 : 1040, px = x0 + (n % 13) * 56, py = 806 + Math.floor(n / 13) * 56, t = .2 + n * .012; to(d, { x: px - r.offsetLeft - d.offsetLeft }, t, 1.0, 'io'); to(d, { y: py - r.offsetTop - d.offsetTop }, t, 1.0, 'cam'); }); });
+    for (const [n, u, t] of [['.nL', '.uL', 1.0], ['.nR', '.uR', 1.9]]) { to('#sRace ' + n, { s: 1 }, t, .9, 'out'); to('#sRace ' + n, { o: 1 }, t, .25, 'soft'); rise('#sRace ' + u, t + .25); }
   });
   beat('estimate', () => {
-    for (const q of ['.hL', '.hR', '.uL', '.uR']) leave('#sRace ' + q, 0); gone('#sRace .nL, #sRace .nR', 0, -120, .45, .05); to('#rbg', { x: 1100 }, .1, .9, 'cam'); hide('#sRace', 1.1);
+    for (const q of ['.hL', '.hR', '.uL', '.uR']) leave('#sRace ' + q, 0); gone('#sRace .nL, #sRace .nR', 0, -120, .45, .05); for (const d of $$('#sRace .rd')) to(d, { s: 0 }, .05, .35, 'in'); to('#rbg', { x: 1100 }, .1, .9, 'cam'); hide('#sRace', 1.1);
     show('#sEst', .4); rise('#sEst .e1', .7, .11, 1.2); rise('#sEst .e2', 1.4, .035); come('#sEst .e3', 2.4, 30);
   });
 
   // ================================================================== trust
-  const WT = el(), WU = el(); set(WT, { ring: 0, voice: 1, amp: 1, al: 1, col: GREEN }); set(WU, { ring: 0, voice: 1, amp: 1, al: 1, col: GREEN }); wave($('#sTrust .t1 canvas'), 20, WT, { q: 2 }); wave($('#sTrust .t2 canvas'), 26, WU, { q: 2 });
   beat('trust', () => {
-    leave('#sEst .e1', 0); leave('#sEst .e2', 0); to('#sEst .e3', { o: 0 }, 0, .3, 'in'); hide('#sEst', .75); show('#sTrust', .4); jump('#sTrust .t1, #sTrust .t2, #sTrust .t3', { o: 0 }, .4);
-    come('#sTrust .t1', .6, 80); rise('#sTrust .x1', .9); come('#sTrust .t2', 3.4, 80); rise('#sTrust .x2', 3.7); to(WU, { amp: 0 }, 5.2, .6, 'io'); to(WU, { col: '#b4beb8' }, 5.3, .5, 'soft');
-    come('#sTrust .t3', 6.6, 80); rise('#sTrust .x3', 6.9); to('#sTrust .kp', { y: 8 }, 7.9, .1, 'ui'); to('#sTrust .kp', { y: 0 }, 8.15, .4, 'out'); set('#sTrust .pz', { o: 0, x: -26 }); to('#sTrust .pz', { o: 1 }, 8.05, .2, 'soft'); to('#sTrust .pz', { x: 0 }, 8.05, .7, 'out');
+    leave('#sEst .e1', 0); leave('#sEst .e2', 0); to('#sEst .e3', { o: 0 }, 0, .3, 'in'); hide('#sEst', .75); show('#sTrust', .4); jump('#sTrust .t1, #sTrust .t2, #sTrust .t3', { o: 0 }, .4); set('#sTrust .pz', { o: 0, x: -26 });
+    const slash = (a, b) => (p) => { for (const q of [a, b]) { const e = $('#sTrust ' + q); e.style.strokeDashoffset = 1 - p; e.style.opacity = p > 0 ? 1 : 0; } }, s1 = slash('.rsl1', '.rsl2'), s2 = slash('.lsl1', '.lsl2');
+    come('#sTrust .t1', 1.6, 80); fx((p) => { s1(p); $('#sTrust .rdot').setAttribute('fill', p > .5 ? '#b9c3bd' : '#c93a2c'); }, 4.4, .55, 'io'); rise('#sTrust .x1', 3.6);
+    come('#sTrust .t2', 14.6, 80); fx((p) => { s2(p); $$('#sTrust .tb').forEach((e) => e.setAttribute('fill', p > .5 ? '#b9c3bd' : GREEN)); }, 17.6, .55, 'io'); rise('#sTrust .x2', 15.4);
+    come('#sTrust .t3', 20.6, 80); rise('#sTrust .x3', 21); to('#sTrust .kp', { y: 8 }, 22.4, .1, 'ui'); to('#sTrust .kp', { y: 0 }, 22.65, .4, 'out'); to('#sTrust .pz', { o: 1 }, 22.55, .2, 'soft'); to('#sTrust .pz', { x: 0 }, 22.55, .7, 'out');
   });
   set('#sLimit .lr', { o: 0, x: -30 });
+  set('#sLimit .stk', { sx: 0 });
   beat('limits', () => {
     gone('#sTrust .t1, #sTrust .t2, #sTrust .t3', 0, -70, .4, .04); for (const i of [1, 2, 3]) leave('#sTrust .x' + i, i * .03); hide('#sTrust', .75);
-    show('#sLimit', .4); jump('#sLimit .l1, #sLimit .l2', { y: 1000 }, .4); to('#sLimit .l1', { y: 0 }, .5, 1.1, 'out'); const b = at('#sLimit .nb', '#sLimit'); curOn([b[0] + 420, b[1] + 260], 1.5, 0); move([b[0] + 20, b[1] + 14], 1.7, 1.0); press(2.95, '#sLimit .nb', .965);
-    to('#sLimit .nb', { o: 0 }, 3.15, .2, 'in'); to('#sLimit .lr', { o: 1, x: 0 }, 3.3, .7, 'out'); text('#sLimit .q', 'Voicemail', 3.3); curOff(3.5); to('#sLimit .l2', { y: 0 }, 4.6, 1.1, 'out'); rise('#sLimit .c', 5.6, .04);
+    show('#sLimit', .4); jump('#sLimit .l1, #sLimit .l2', { y: 1000 }, .4); to('#sLimit .l1', { y: 0 }, .8, 1.1, 'out'); const b = at('#sLimit .nb', '#sLimit'); curOn([b[0] + 420, b[1] + 260], 4.6, 0); move([b[0] + 20, b[1] + 14], 5.0, 1.2); press(6.9, '#sLimit .nb', .965);
+    to('#sLimit .nb', { o: 0 }, 7.1, .2, 'in'); to('#sLimit .lr', { o: 1, x: 0 }, 7.3, .7, 'out'); to('#sLimit .stk', { sx: 1 }, 7.1, .5, 'io'); to('#sLimit .q', { o: .42 }, 7.3, .4, 'soft'); rise('#sLimit .vmx', 7.4); curOff(7.6); to('#sLimit .l2', { y: 0 }, 10.0, 1.1, 'out'); rise('#sLimit .c', 13.2, .04);
   });
   beat('practice', () => {
     to('#sLimit .l1', { y: -1000 }, 0, .6, 'in'); to('#sLimit .l2', { y: -1000 }, .06, .6, 'in'); leave('#sLimit .c', 0); hide('#sLimit', .75);
@@ -338,19 +362,20 @@ window.buildScenes = () => {
   // ================================================================== the beta
   beat('beta', () => {
     leave('#sPrac .p1', 0); gone('#sPrac .sw', 0, -60); gone('#sPrac .pr', 0, -40, .35, .03); hide('#sPrac', .7); show('#sBeta', .4); rise('#sBeta .h', .55, .08); jump('#sBeta .lg', { o: 0 }, .4); jump('#sBeta .nmr', { o: 0 }, .4);
-    $$('#sBeta .br').forEach((r, i) => { come(r.querySelector('.nmr'), 1.2 + i * .1, 40); r.querySelectorAll('.sh').forEach((s, c) => { jump(s, { s: .5, o: 0 }, .4); const t = s.dataset.g === '1' ? 2.6 + c * .1 + i * .06 : 1.5 + c * .08 + i * .06; to(s, { s: 1 }, t, .75, 'out'); to(s, { o: 1 }, t, .2, 'soft'); }); }); come('#sBeta .lg', 3.4, 30);
+    $$('#sBeta .br').forEach((r, i) => { come(r.querySelector('.nmr'), 1.2 + i * .1, 40); r.querySelectorAll('.sh').forEach((s, c) => { jump(s, { s: .5, o: 0 }, .4); const t = s.dataset.g === '1' ? 2.6 + c * .1 + i * .06 : 1.5 + c * .08 + i * .06; to(s, { s: 1 }, t, .75, 'out'); to(s, { o: 1 }, t, .2, 'soft'); }); }); come('#sBeta .lg', 3.4, 30); come('#sBeta .wk', 1.3, 24, .9, .15);
   });
   beat('measure', () => {
-    leave('#sBeta .h', 0); gone('#sBeta .br', 0, -50, .4, .03); gone('#sBeta .lg', 0, -30); hide('#sBeta', .8); show('#sMeas', .45); jump('#sMeas .mh1, #sMeas .mh2, #sMeas .mr, #sMeas .bx', { o: 0 }, .45); come('#sMeas .mh1', .9, 30); come('#sMeas .mh2', 1.0, 30);
+    leave('#sBeta .h', 0); gone('#sBeta .br', 0, -50, .4, .03); gone('#sBeta .lg', 0, -30); gone('#sBeta .wk', 0, -30); hide('#sBeta', .8); show('#sMeas', .45); jump('#sMeas .mh1, #sMeas .mh2, #sMeas .mr, #sMeas .bx', { o: 0 }, .45); come('#sMeas .mh1', .9, 30); come('#sMeas .mh2', 1.0, 30); come('#sMeas .mf', 4.2, 24);
     $$('#sMeas .mr').forEach((r, i) => { const t = .8 + i * .5; to(r, { o: 1 }, t, .3, 'soft'); rise(r, t); r.querySelectorAll('.bx').forEach((b, k) => { to(b, { o: 1 }, t + .3 + k * .12, .4, 'soft'); jump(b, { s: .9 }, .45); to(b, { s: 1 }, t + .3 + k * .12, .7, 'out'); }); });
   });
   beat('ask', () => {
-    $$('#sMeas .mr').forEach((r, i) => leave(r, i * .02)); gone('#sMeas .mr', .1, 0, .35); gone('#sMeas .mh1, #sMeas .mh2', 0, -30); hide('#sMeas', .75); show('#sAsk', .4); $$('#sAsk .ak').forEach((a, i) => rise(a, .6 + i * 1.5, .045, 1.1));
+    $$('#sMeas .mr').forEach((r, i) => leave(r, i * .02)); gone('#sMeas .mr', .1, 0, .35); gone('#sMeas .mh1, #sMeas .mh2, #sMeas .mf', 0, -30); hide('#sMeas', .75); show('#sAsk', .4);
+    jump('#fg', { x: 150, y: 180, w: 1290, h: 196, rad: 98, o: 0, bg: GOLD, s: .8 }, 1.5); to('#fg', { o: 1 }, 1.5, .2, 'soft'); to('#fg', { s: 1 }, 1.5, .9, 'out'); rise('.a1', 1.75, .045); rise('#sAsk .a2', 5.2, .04); rise('#sAsk .a3', 9.8, .04);
   });
   beat('close', () => {
-    $$('#sAsk .ak').forEach((a, i) => leave(a, i * .05)); hide('#sAsk', .85);
-    jump('#fg', { x: 680, y: 838, w: 560, h: 104, rad: 52, o: 0, bg: WHITE }, .6); to('#fg', { o: 1 }, .7, .35, 'soft'); flag('#fg', 'sh', .6, 3.4); rise('#fT .tc', .8); jump('#wave', { y: 360 }, .6); jump(WV, { col: GREEN, ring: 0, voice: 0 }, .6); to('#wave', { o: 1 }, .7, .4, 'soft'); to(WV, { ring: 1 }, .7, .4, 'soft');
-    jump('.qm', { s: 1, y: 0, o: 1 }, .6); leave('#fT .tc', 3.0); to(WV, { ring: 0 }, 3.0, .25, 'soft'); to('#fg', { bg: GOLD }, 3.1, .25, 'soft'); R('#fg', ...FULL, 3.28, 1.15); to(WV, { col: GINK }, 3.5, .3, 'soft'); to('#wave', { y: 560 }, 3.4, 1.1, 'cam'); to(WV, { voice: 1 }, 4.05, .6, 'soft'); rise('.qm', 3.95, .1, 1.15);
+    curOn([1500, 620], 0, 0); move([860, 292], .1, .85); press(1.15, '#fg', .97); curOff(1.5); leave('#sAsk .a2', .9); leave('#sAsk .a3', .95); leave('.a1', 1.25); hide('#sAsk', 1.8);
+    R('#fg', 960, 890, 560, 104, 52, 1.35, 1.05); rise('#fT .tc', 2.1); jump('#wave', { y: 360 }, .6); jump(WV, { col: GREEN, ring: 0, voice: 0 }, .6); to('#wave', { o: 1 }, 2.0, .4, 'soft'); to(WV, { ring: 1 }, 2.0, .4, 'soft');
+    jump('.qm', { s: 1, y: 0, o: 1 }, .6); leave('#fT .tc', 4.5); to(WV, { ring: 0 }, 4.5, .25, 'soft'); R('#fg', ...FULL, 4.7, 1.15); to(WV, { col: GINK }, 4.95, .3, 'soft'); to('#wave', { y: 560 }, 4.8, 1.1, 'cam'); to(WV, { voice: 1 }, 5.45, .6, 'soft'); rise('.qm', 5.3, .1, 1.15);
   });
   beat('questions', () => {
     leave('.qm', 0); to(WV, { voice: 0 }, 0, .3, 'soft'); to('#wave', { o: 0 }, .1, .3, 'in'); jump('.pr1', { y: 206 }, 0); jump('.pr2', { y: 176 }, 0);
