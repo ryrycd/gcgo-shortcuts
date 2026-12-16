@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>GC GO Shortcuts</title>
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="fit"><div id="stage"></div></div>
+<div id="dip"></div><div id="black"></div><div id="hud"></div>
+<script src="script.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+<script src="scenes.js"></script>
+<script>
+(async () => {
+  'use strict';
+  const qs = new URLSearchParams(location.search), S = window.SCRIPT, N = S.length, SHOT = qs.has('shot');
+  const $ = (id) => document.getElementById(id);
+  // ---------- fit ----------
+  function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); $('fit').style.transform = 'scale(' + k + ')'; }
+  addEventListener('resize', fit); fit();
+  try { await Promise.all([document.fonts.load('600 40px Inter'), document.fonts.ready]); } catch (e) {}
+  window.buildScenes();
+  const BT = M.beats;
+  if (BT.length !== N) console.error('beats ' + BT.length + ' vs script ' + N);
+  BT.forEach((b, i) => { if (b.id !== S[i].id) console.error('beat ' + i + ': ' + b.id + ' vs ' + S[i].id); });
+
+  // ---------- player ----------
+  let n = 0, T = 0, queue = 0, rush = 0, last = performance.now(), dipping = 0, hud = false, relay = [], freeze = null;
+  const here = () => n + queue;
+  function frame(t) {
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    if (freeze == null) {
+      const end = BT[n].end;
+      if (T < end) { T = Math.min(end, T + dt * (rush || 1)); }
+      if (T >= end && queue > 0) { queue--; n++; rush = queue ? Math.max(4, (BT[n].end - BT[n].start) / .3) : 0; }
+    }
+    M.paint(T, freeze != null ? freeze : t / 1000);
+    requestAnimationFrame(frame);
+  }
+  function next() {
+    if (here() >= N - 1 || (S[here()].end && !S[here()].backup && here() === endN)) return;
+    queue++; const left = BT[n].end - T; rush = left > 0 ? Math.max(1, left / .32) : 0; tell();
+  }
+  const endN = S.findIndex((b) => b.end);
+  function land(k, play) {          // go straight to a beat: a quick dip to the background, then the finished picture (or play it)
+    k = Math.max(0, Math.min(N - 1, k)); queue = 0; rush = 0; clearTimeout(dipping);
+    const d = $('dip'); d.style.transition = 'opacity .16s ease-out'; d.style.opacity = 1; n = k; tell();
+    const hold = T; freezeT = hold;
+    dipping = setTimeout(() => { T = play ? BT[k].start : BT[k].end; M.paint(T, performance.now() / 1000); requestAnimationFrame(() => { d.style.transition = 'opacity .34s ease-out'; d.style.opacity = 0; }); }, 170);
+  }
+  let freezeT = 0;
+  const back = () => { if (here() > 0) land(here() - 1, false); };
+  function go(k) { k = Math.max(0, Math.min(N - 1, Math.round(k))); if (k === here()) { tell(); return; } if (k === here() + 1 && k <= (here() <= endN ? endN : N - 1)) next(); else land(k, k > here()); }
+
+  // ---------- phone remote: same small protocol over ntfy.sh, plus a same-computer channel for the notes window ----------
+  const room = qs.get('room') || window.ROOM, net = !SHOT && !qs.has('norelay'), RELAYS = window.RELAYS;
+  let bc = null, sendTimer = 0, phoneSeen = false;
+  function msg(m) { if (!m || m.from !== 'remote') return; phoneSeen = true; if (m.t === 'go' && Number.isFinite(m.n)) go(m.n); else if (m.t === 'hello') tell(); }
+  const post = (i, m) => { if (i < RELAYS.length) fetch(RELAYS[i] + room + '?cache=no', { method: 'POST', body: JSON.stringify(m) }).then((r) => { if (!r.ok) post(i + 1, m); }).catch(() => post(i + 1, m)); };
+  function tell(force) {
+    const m = () => ({ from: 'deck', t: 'at', n: here(), total: N, ts: Date.now() }); drawHud();
+    if (bc) bc.postMessage(m());
+    if (!net || !(force || phoneSeen)) return;      // nothing goes out until a phone has said hello
+    clearTimeout(sendTimer); sendTimer = setTimeout(() => post(0, m()), 120);
+  }
+  if (!SHOT && window.BroadcastChannel) { bc = new BroadcastChannel('gcgo-' + room); bc.onmessage = (e) => msg(e.data); }
+  if (net && window.EventSource) RELAYS.forEach((base, i) => {
+    const es = new EventSource(base + room + '/sse'); let first = true;
+    es.onopen = () => { relay[i] = 'connected'; drawHud(); if (first && i === 0) tell(true); first = false; };
+    es.onerror = () => { relay[i] = 'reconnecting'; drawHud(); };
+    es.onmessage = (e) => { try { const d = JSON.parse(e.data); if (d.event && d.event !== 'message') return; msg(JSON.parse(d.message)); } catch (_) {} };
+  });
+
+  // ---------- keyboard and mouse ----------
+  let lastGo = 0;
+  const tap = () => { const t = performance.now(); if (t - lastGo < 220) return; lastGo = t; next(); };
+  addEventListener('keydown', (e) => {
+    const k = e.key; if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); if (!e.repeat) tap(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].includes(k)) { e.preventDefault(); if (!e.repeat) back(); }
+    else if (k === 'Home') land(0, true);
+    else if (k === 'r' || k === 'R') land(n, true);
+    else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+    else if (k === 'b' || k === 'B' || k === '.') { const b = $('black'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
+    else if (k === 'n' || k === 'N') window.open('remote/' + location.search, 'gcgo-notes', 'width=460,height=860');
+    else if (k === 'p' || k === 'P') { hud = !hud; drawHud(); }
+  });
+  $('fit').parentNode.addEventListener('click', tap);
+  let idle = 0; addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 1600); });
+  function drawHud() { const h = $('hud'); h.style.display = hud ? 'block' : 'none'; h.textContent = 'beat ' + here() + ' / ' + (N - 1) + '  ' + S[here()].id + '\nphone relay: ' + (relay.join(' / ') || 'off') + (phoneSeen ? '\nphone: here' : ''); }
+
+  // ---------- start ----------
+  if (qs.has('at')) { n = Math.max(0, Math.min(N - 1, +qs.get('at') || 0)); T = BT[n].end; }
+  // draw every scene once behind a plain cover, so nothing is being drawn for the first time during the talk
+  if (!SHOT) {
+    const d = $('dip'); d.style.transition = 'none'; d.style.opacity = .999; document.body.classList.add('ready');
+    for (const b of BT) for (const f of [.3, .62, 1]) { M.paint(b.start + (b.end - b.start) * f, 1); await new Promise((r) => { const t = setTimeout(r, 60); requestAnimationFrame(() => { clearTimeout(t); r(); }); }); }
+    M.paint(T, 1); await new Promise((r) => setTimeout(r, 60)); d.style.transition = 'opacity .4s ease-out'; d.style.opacity = 0;
+  }
+  M.paint(T, 1); document.body.classList.add('ready');
+  window.DECK = { seek(t, now) { let k = 0; BT.forEach((b, i) => { if (t >= b.start) k = i; }); n = k; queue = 0; T = t; freeze = now == null ? t : now; M.paint(T, freeze); }, free() { freeze = null; }, beats: BT, go, next, back, get n() { return n; }, get T() { return T; } };
+  if (!SHOT) { requestAnimationFrame((t) => { last = t; frame(t); }); if (!net || !window.EventSource) tell(); }
+})();
+</script>
+</body>
+</html>
