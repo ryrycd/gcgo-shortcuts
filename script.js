@@ -7,7 +7,7 @@ window.SCRIPT = [
     say: ['Hi Terese, hi Aine. Thank you both for making the time.', 'I’m Ryan, I’m a senior, and I’m one of the student callers at the Hub. I’d love to show you something I built for us, called GC GO Shortcuts.'] },
   { id: 'answer', shows: 'Maya picks up.',
     say: ['This is my favorite part of working at the Hub. Somebody picks up, and I get to talk with an alum about Babson.'] },
-  { id: 'shift', shows: 'A whole shift, in small pieces. Only a few are talking.',
+  { id: 'shift', shows: 'A whole shift in small pieces. Only one of them is talking.',
     say: ['The problem is that it’s a really small part of my shift. Most of my time goes to clicking, waiting, listening to voicemails, and logging calls that nobody answered.'] },
   { id: 'promise', shows: '“It does the clicking. We do the talking.”',
     say: ['So I built GC GO Shortcuts. It does the clicking, so that we can do the talking.'] },
