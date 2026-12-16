@@ -98,7 +98,7 @@ window.buildScenes = () => {
   const P = (q) => at(q, '#world');
   for (const p of ['#pA', '#pB', '#pC']) { set(p + ' .drop', { o: 0, sy: .96 }); }
   set('#world', { cx: 960, cy: 522, k: -.105 }); set('#tilt', { rx: 46, y: 1500 }); set('#veil', { o: 0 }); set('#startcall', { o: 0, s: .95 });
-  set('#fgr', { o: 0 }); set('#fg', { o: 0 }); for (const q of ['#fg', '#fgr']) set(q, { x: 960 - 280, y: 890 - 52, w: 560, h: 104, rad: 52 }); set('#fg', { bg: WHITE });
+  set('#fgr', { o: 0 }); set('#fg', { o: 0 }); for (const q of ['#fg', '#fgr']) set(q, { x: 960 - 280, y: 930 - 52, w: 560, h: 104, rad: 52 }); set('#fg', { bg: WHITE });
   set('#ty1', { x: T1.x, y: 1300 }); set('#mk', { x: 680, y: 1300 }); set('#ty2', { x: T2.x, y: 1300 }); set('.ts', { o: 0, y: 24 }); set('.tile', { o: 0, s: .5 });
 
   const ph1 = P('#pA .p1'), shotPh = [915, ph1[1] + 14, .42];
@@ -375,7 +375,7 @@ window.buildScenes = () => {
   });
   beat('close', () => {
     curOn([1500, 620], 0, 0); move([860, 292], .1, .85); press(1.15, '#fg', .97); curOff(1.5); leave('#sAsk .a2', .9); leave('#sAsk .a3', .95); leave('.a1', 1.25); hide('#sAsk', 1.8);
-    R('#fg', 960, 890, 560, 104, 52, 1.35, 1.05); rise('#fT .tc', 2.1); jump('#wave', { y: 360 }, .6); jump(WV, { col: GREEN, ring: 0, voice: 0 }, .6); to('#wave', { o: 1 }, 2.0, .4, 'soft'); to(WV, { ring: 1 }, 2.0, .4, 'soft');
+    R('#fg', 960, 930, 560, 104, 52, 1.35, 1.05); rise('#fT .tc', 2.1); jump('#wave', { y: 360 }, .6); jump(WV, { col: GREEN, ring: 0, voice: 0 }, .6); to('#wave', { o: 1 }, 2.0, .4, 'soft'); to(WV, { ring: 1 }, 2.0, .4, 'soft');
     jump('.qm', { s: 1, y: 0, o: 1 }, .6); leave('#fT .tc', 4.5); to(WV, { ring: 0 }, 4.5, .25, 'soft'); R('#fg', ...FULL, 4.7, 1.15); to(WV, { col: GINK }, 4.95, .3, 'soft'); to('#wave', { y: 560 }, 4.8, 1.1, 'cam'); to(WV, { voice: 1 }, 5.45, .6, 'soft'); rise('.qm', 5.3, .1, 1.15);
   });
   beat('questions', () => {

@@ -152,7 +152,7 @@
     <div class="field" id="fgr" style="z-index:20;background:var(--green)"></div><div class="field" id="fg" style="z-index:21"></div>
     <div class="abs" id="fT" style="z-index:24;width:1920px;height:1080px">
       <div class="abs big ctr ti" style="top:250px;font-size:188px">${words('GC GO Shortcuts')}</div><div class="abs sub ctr ts" style="top:478px;font-size:42px">Ryan Cokerdem-DePriest, student caller at the Digital Engagement Hub</div>
-      <div class="abs ctr tc" style="top:866px;font-size:38px;font-weight:560;letter-spacing:-.022em">${words('Calling Elena Ruiz…')}</div>
+      <div class="abs ctr tc" style="top:906px;font-size:38px;font-weight:560;letter-spacing:-.022em">${words('Calling Elena Ruiz…')}</div>
       <div class="abs big ctr qm" style="top:330px;font-size:176px;color:var(--goldink)">${words('“Hello? This is Elena.”')}</div>
       <div class="abs big ctr qp" style="top:330px;font-size:176px;color:var(--goldink)">${words('“Hi, this is Priya.”')}</div>
       <div class="abs cap ctr nvr" style="top:924px;font-size:64px;color:var(--goldink)">${words('Calls are never recorded.')}</div>
