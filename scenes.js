@@ -181,10 +181,11 @@ window.buildScenes = () => {
   });
 
   // ================================================================== where it breaks
+  set('#sRep .v', { col: INK });
   beat('flaw-repeat', () => {
     for (const i of [1, 2, 3]) leave('#sCount .l' + i, (i - 1) * .05); for (let i = 0; i < 8; i++) { to(DOT[i], { y: -200 }, .1 + i * .025, .55, 'in'); jump(DOT[i], { o: 0 }, .9); } hide('#sCount', .9);
     show('#sRep', .35); come('#sRep .a .k', .6, 30); rise('#sRep .a .v', .65, .08, 1.1); come('#sRep .b .k', .95, 30); rise('#sRep .b .v', 1.0, .08, 1.1);
-    to('#sRep .b', { y: -310 }, 2.4, 1.2, 'cam'); to('#sRep .b .k', { o: 0 }, 2.4, .3, 'in'); text('#sRep .a .k', 'Preferred and Cell', 3.3); to('#sRep .v', { col: RED }, 3.35, .35, 'soft'); set('#sRep .v', { col: INK });
+    to('#sRep .b', { y: -310 }, 2.4, 1.2, 'cam'); to('#sRep .b .k', { o: 0 }, 2.4, .3, 'in'); text('#sRep .a .k', 'Preferred and Cell', 3.3); to('#sRep .v', { col: RED }, 3.35, .35, 'soft');
     rise('#sRep .c', 3.5);
   });
   beat('flaw-template', () => {

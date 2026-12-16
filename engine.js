@@ -42,7 +42,7 @@
     return typeof s.to === 'string' ? mixHex(s.from, s.to, q) : mix(s.from, s.to, q);
   }
   // set(el, props): value before anything moves it. to(el, props, at, dur, ease): `at` is seconds into this beat.
-  function set(q, props) { for (const el of need(q, 'set')) Object.assign(rec(el).base, props); }
+  function set(q, props) { for (const el of need(q, 'set')) { const r = rec(el); for (const p in props) if (r.tr[p]) throw new Error('set after to: ' + q + '.' + p); Object.assign(r.base, props); } }
   function to(q, props, at = 0, d = .9, e = 'out') {
     const ease = typeof e === 'function' ? e : E[e];
     if (!ease) throw new Error('no ease ' + e);
@@ -51,7 +51,8 @@
       for (const p in props) {
         const a = r.tr[p] || (r.tr[p] = []), prev = a[a.length - 1];
         if (prev && prev.t0 > t0 + 1e-6) throw new Error('out of order: ' + (el.id || el.className) + '.' + p + ' at ' + t0.toFixed(2));
-        a.push({ t0, t1: t0 + d, from: val(r, p, t0), to: props[p], e: ease });
+        const from = val(r, p, t0); if (d > 0 && typeof from !== typeof props[p]) throw new Error('no start value: ' + (el.id || el.className) + '.' + p);
+        a.push({ t0, t1: t0 + d, from, to: props[p], e: ease });
       }
     }
     beatEnd = Math.max(beatEnd, B + at + d);
